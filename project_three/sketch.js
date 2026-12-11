@@ -80,7 +80,7 @@ const FIELDS = {
     ["last", "Last Name", 430],
     ["remail", "Email", 503, "email"],
     ["contact", "Phone Number", 577, "tel"],
-    ["dob", "Date of Birth", 650, "date"],
+    ["dob", "", 650, "date"],
   ],
   search: [["q", "Search events", 88]],
 };
@@ -141,11 +141,15 @@ function setup() {
         el.elt.addEventListener("input", () => el.elt.setCustomValidity(""));
       }
       if (id === "dob") {
+        el.attribute("aria-label", "Date of birth");
+        el.attribute("title", "Type your birthday or choose it from the calendar.");
+        el.attribute("autocomplete", "bday");
         const now = new Date();
         el.attribute(
           "max",
           `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`
         );
+        el.elt.addEventListener("input", () => el.elt.setCustomValidity(""));
       }
       if (id === "q") {
         el.elt.addEventListener("focus", () => {
@@ -157,6 +161,7 @@ function setup() {
       }
       inputs[id] = { el, y, s };
     }
+
 }
 
 function draw() {
@@ -776,6 +781,7 @@ function register() {
   T(e.title, 42, 204, 17, DK, true);
   T(e.addr + "\n" + e.date + ", " + e.day + "\n" + e.time, 42, 232, 11, DK);
   T("Register", 42, 326, 10, GR);
+  T("date of birth", 55, 635, 10, GR);
   pill("Confirm", 129, 732, 132, 48, OR, 255, confirmRegistration);
 }
 
@@ -790,6 +796,15 @@ function confirmRegistration() {
       if (!/^\+?[0-9\s().-]{7,20}$/.test(phone) || digits < 7 || digits > 15) {
         input.setCustomValidity("Enter a phone number with 7 to 15 digits.");
       }
+    }
+    if (id === "dob" && input.value) {
+      const [year, month, day] = input.value.split("-").map(Number),
+        birthday = new Date(year, month - 1, day),
+        validDate = birthday.getFullYear() === year
+          && birthday.getMonth() === month - 1
+          && birthday.getDate() === day;
+      if (!validDate) input.setCustomValidity("Enter a valid date of birth.");
+      else if (birthday > new Date()) input.setCustomValidity("Date of birth cannot be in the future.");
     }
     if (!input.checkValidity()) {
       input.reportValidity();
