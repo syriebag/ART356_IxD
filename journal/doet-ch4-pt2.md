@@ -14,7 +14,7 @@ Norman shared about differences in the metric system and the faucet, which confu
 
 ### 3. Quotes I want to remember
 > "It is psychological perceptions that matter-the conceptual model-not physical consistency." p. 152
-> /
+> \
 > "Standards simplify life for everyone. At the same time, they tend to hinder future development." p. 155
-> /
+> \
 > "...sound tells us about things we can't see, and it does so while our eyes are occupied elsewhere." p.156
